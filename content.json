@@ -19099,17 +19099,17 @@
       {
         "title": "微信赞赏",
         "description": "每一份心意，都是继续分享的动力。",
-        "image": ""
+        "image": "assets/support/wechat.png"
       },
       {
         "title": "支付宝赞赏",
         "description": "感谢你的支持与陪伴。",
-        "image": ""
+        "image": "assets/support/alipay.png"
       },
       {
         "title": "交流与合作",
         "description": "资源建议、沟通交流与合作。",
-        "image": ""
+        "image": "assets/support/contact.png"
       }
     ]
   },
