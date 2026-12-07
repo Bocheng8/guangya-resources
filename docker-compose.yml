@@ -1,0 +1,22 @@
+services:
+  guangya:
+    image: ghcr.io/bocheng8/guangya-resources:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${GUANGYA_PORT:-9867}:9867"
+    volumes:
+      - guangya-data:/data
+      - guangya-cache:/cache
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  guangya-data:
+  guangya-cache:

@@ -1,0 +1,6 @@
+{
+  "url": "https://raw.githubusercontent.com/Bocheng8/guangya-resources/main/content.json",
+  "allowed_hosts": ["raw.githubusercontent.com", "share.weiyun.com"],
+  "fallback_urls": ["https://share.weiyun.com/0z75JuNo"],
+  "refresh_seconds": 900
+}
