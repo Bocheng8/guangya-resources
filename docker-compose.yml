@@ -5,7 +5,7 @@ services:
       context: .
       dockerfile: Dockerfile
     ports:
-      - "${GUANGYA_PORT:-9867}:9867"
+      - "${GUANGYA_PORT:-6575}:6575"
     volumes:
       - guangya-data:/data
       - guangya-cache:/cache

@@ -403,7 +403,7 @@ def main():
     parser.add_argument("--data", type=Path, default=base / "local-data")
     parser.add_argument("--cache", type=Path, default=base / "local-cache")
     parser.add_argument("--bind", default="127.0.0.1")
-    parser.add_argument("--port", type=int, default=int(os.environ.get("TRIM_SERVICE_PORT", "9867")))
+    parser.add_argument("--port", type=int, default=int(os.environ.get("TRIM_SERVICE_PORT", "6575")))
     parser.add_argument('--socket', type=Path, help='fnOS 桌面统一网关的 Unix socket（独立端口同时保留）')
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")

@@ -13,7 +13,7 @@ docker compose pull
 docker compose up -d
 ```
 
-打开 `http://设备IP:9867/`。镜像支持 Linux amd64 和 arm64。源码构建、端口与数据卷配置见 [Docker 部署说明](DOCKER.md)。
+打开 `http://设备IP:6575/`。镜像支持 Linux amd64 和 arm64。源码构建、端口与数据卷配置见 [Docker 部署说明](DOCKER.md)。
 
 ## 资源维护
 

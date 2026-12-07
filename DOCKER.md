@@ -11,7 +11,7 @@ docker compose pull
 docker compose up -d
 ```
 
-打开 `http://设备IP:9867/`。无需登录应用账号。默认支持 Linux amd64、arm64。
+打开 `http://设备IP:6575/`。无需登录应用账号。默认支持 Linux amd64、arm64。
 
 ## 从源码构建
 
@@ -23,7 +23,7 @@ cd guangya-resources
 docker compose up -d --build
 ```
 
-需要更换端口时，在 `.env` 文件中设置 `GUANGYA_PORT=9868`。
+需要更换访问端口时，将 `.env.example` 复制为 `.env`，修改其中的 `GUANGYA_PORT=6575`（例如改为 `GUANGYA_PORT=8080`），然后执行 `docker compose up -d`。也可以直接修改 Compose 的端口映射左侧；容器内服务保持 6575。
 
 ## 数据与更新
 

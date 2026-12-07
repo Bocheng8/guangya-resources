@@ -23,7 +23,7 @@ jobs:
           tags: guangya-smoke:test
       - name: Start and test container
         run: |
-          docker run -d --name guangya-smoke --read-only --cap-drop ALL --security-opt no-new-privileges:true --tmpfs /tmp:size=16m,mode=1777 -p 127.0.0.1:19867:9867 -v guangya-smoke-data:/data -v guangya-smoke-cache:/cache guangya-smoke:test
+          docker run -d --name guangya-smoke --read-only --cap-drop ALL --security-opt no-new-privileges:true --tmpfs /tmp:size=16m,mode=1777 -p 127.0.0.1:19867:6575 -v guangya-smoke-data:/data -v guangya-smoke-cache:/cache guangya-smoke:test
           python docker/smoke_test.py
           docker exec guangya-smoke python -c "import json,pathlib; p=pathlib.Path('/data'); d=json.loads((p/'content.json').read_text()); d['site']['notice']='guangya-persisted'; (p/'content.json').write_text(json.dumps(d)); (p/'source.json').write_text(json.dumps({'url':''}))"
           docker restart guangya-smoke
@@ -49,3 +49,4 @@ jobs:
           tags: |
             ghcr.io/bocheng8/guangya-resources:latest
             ghcr.io/bocheng8/guangya-resources:first-edition
+            ghcr.io/bocheng8/guangya-resources:1.0.0
