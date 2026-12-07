@@ -1,0 +1,35 @@
+资源检索、去重与增量更新说明
+
+主目录：content.json（全部帖子，唯一的应用主数据源）
+总检索索引：maintenance/resource-index.json
+可离线打开的检索表：maintenance/资源检索表.html
+历史台账：maintenance/state.json（必须保留，禁止清空重建）
+批次列表：maintenance/updates/index.json
+最近新增明细：maintenance/updates/latest.json
+每批帖子明细：maintenance/updates/update-*.json
+初始基线：maintenance/updates/baseline-*.json（历史资源建档，不冒充当日新增）
+
+所有数量均由数组长度计算，无需输入 total、count 或本次新增数量。
+应用总数 = content.json.posts.length。
+分类总数 = 对 posts 按 category 过滤后的长度。
+最近新增 = 最近 addition 批次 postIds 去重后，与当前 posts 取交集的数量。
+批次文件保留帖子完整内容，同时这些帖子仍保存在总目录中。
+改文、换封面、调整分类不会生成新增批次。重复运行不会重复记账。
+删除后重新加入相同帖子 ID 不视为新资源。
+
+后续智能体维护流程（在公开仓库根目录执行）：
+1. 添加前搜索索引，优先核对 TMDB 类型和编号，其次核对分享编号及作品名称、年份。
+   python maintenance/catalog_tools.py search --tmdb movie:1402
+   python maintenance/catalog_tools.py search --title "当幸福来敲门"
+   python maintenance/catalog_tools.py search --share "https://www.guangyapan.com/s/分享编号_后缀"
+2. 相同作品不同清晰度、版本、语言或上下碟，优先合并到原帖，保留原帖子 ID；不能因为重新分享产生新链接就当成新资源。
+   标题匹配是候选提示，重名作品、年份和电影/剧集需要人工核对；不自动删除。
+3. 确认是新资源后添加到 content.json.posts。旧资源更新时保留原 ID。
+4. 运行自动索引和批次生成：
+   python maintenance/catalog_tools.py update --catalog content.json --output maintenance
+5. 同步提交 content.json、各帖 post.json/README.md 和 maintenance 全目录。
+   本地完整开发项目使用 python scripts/assemble_catalog.py 和 python scripts/prepare_public_catalog.py 重新生成全部公开文件。
+6. 将同一份完整目录同步到微云备用笔记，避免主备版本不一致。
+
+注意：去重检索不能判断一份大合集里是否包含另一份独立资源的全部文件。
+合集与单独作品应结合网盘目录核对，不能只按分享链接不同判断为新资源。
