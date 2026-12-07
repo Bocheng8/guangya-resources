@@ -1,6 +1,7 @@
 """容器内实际启动后的公开 HTTP 与持久化检查。"""
 import argparse
 import json
+from http.client import RemoteDisconnected
 import struct
 import time
 from urllib.error import URLError, HTTPError
@@ -15,7 +16,7 @@ for attempt in range(30):
         with urlopen(args.url+'/content.json', timeout=3) as response:
             data = json.load(response)
         break
-    except (URLError, TimeoutError):
+    except (URLError, TimeoutError, ConnectionError, RemoteDisconnected):
         if attempt == 29:
             raise
         time.sleep(1)

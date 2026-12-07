@@ -28,7 +28,7 @@ from media_proxy import MediaProxy
 
 LOG = logging.getLogger("guangya")
 MAX_BYTES = 8 * 1024 * 1024
-GATEWAY_PREFIX = '/app/guangya'
+GATEWAY_PREFIX = '/app/gyresource'
 
 
 def validate_catalog(data):
